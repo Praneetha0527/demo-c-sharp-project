@@ -1,0 +1,25 @@
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #192839;
+  background: #f4f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #192839;
+  --muted: #526277;
+  --nav: #17283b;
+  --line: #dce3eb;
+  --accent: #9e4122;
+  --accent-hover: #823318;
+  --surface: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 300px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid #3276bd; outline-offset: 3px; }
+input, select, textarea { min-width: 0; }
+input[type=checkbox] { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; }

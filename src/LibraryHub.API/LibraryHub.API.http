@@ -1,0 +1,38 @@
+@LibraryHub.API_HostAddress = http://localhost:5121
+@AccessToken = PASTE_ACCESS_TOKEN_HERE
+
+### Sign in with a seeded demo account. Copy accessToken from the response.
+POST {{LibraryHub.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Library@123"
+}
+
+### Inspect the current account, including first-login status.
+GET {{LibraryHub.API_HostAddress}}/api/auth/me
+Authorization: Bearer {{AccessToken}}
+
+### On first sign-in, set a locally chosen new password, then log in again.
+POST {{LibraryHub.API_HostAddress}}/api/auth/change-password
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "Library@123",
+  "newPassword": "REPLACE_WITH_YOUR_OWN_PASSWORD",
+  "confirmPassword": "REPLACE_WITH_YOUR_OWN_PASSWORD"
+}
+
+### Inspect roles, effective flags and navigation using the new access token.
+GET {{LibraryHub.API_HostAddress}}/api/permissions/me
+Authorization: Bearer {{AccessToken}}
+
+### Browse books with Book Master View.
+GET {{LibraryHub.API_HostAddress}}/api/books
+Authorization: Bearer {{AccessToken}}
+
+### Read book changes with Book Master View Audit.
+GET {{LibraryHub.API_HostAddress}}/api/activity-logs/menus/BOOK_MASTER
+Authorization: Bearer {{AccessToken}}
